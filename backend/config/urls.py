@@ -4,11 +4,14 @@ from django.contrib import admin
 from django.urls import include, path
 
 from administration.views import ReportCreateView
-from core.views import KarnatakaDistrictListView, KarnatakaLocationSearchView
+from core.views import ApiRootHealthView, KarnatakaDistrictListView, KarnatakaLocationSearchView
 from requests_app.views import DonorResponseHistoryView
 
 urlpatterns = [
-    path('django-admin/', admin.site.urls),
+    path('', ApiRootHealthView.as_view(), name='backend-root'),
+    path('admin/', admin.site.urls),
+    path('api/', ApiRootHealthView.as_view(), name='api-root'),
+    path('api/health/', ApiRootHealthView.as_view(), name='api-health'),
     path('api/districts/', KarnatakaDistrictListView.as_view(), name='karnataka-districts'),
     path('api/locations/search/', KarnatakaLocationSearchView.as_view(), name='karnataka-location-search'),
     path('api/auth/', include('accounts.urls')),

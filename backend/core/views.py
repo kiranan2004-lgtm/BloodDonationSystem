@@ -1,4 +1,5 @@
-"""Public Karnataka district & location lookup endpoints."""
+"""Public Karnataka district & location lookup and API health endpoints."""
+from django.db import connection
 from rest_framework import permissions, status
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -10,6 +11,44 @@ from core.constants import (
     VALID_RADIUS_OPTIONS_KM,
     normalize_karnataka_district,
 )
+
+
+class ApiRootHealthView(APIView):
+    """Lightweight health & API index endpoint for local startup checks."""
+
+    permission_classes = [permissions.AllowAny]
+    throttle_classes = []
+
+    def get(self, request):
+        db_vendor = 'unknown'
+        db_connected = False
+        try:
+            connection.ensure_connection()
+            db_vendor = connection.vendor
+            db_connected = True
+        except Exception:
+            db_connected = False
+
+        return Response(
+            {
+                'service': 'LifeLink Karnataka API',
+                'status': 'ok' if db_connected else 'degraded',
+                'database': db_vendor,
+                'database_connected': db_connected,
+                'admin_url': '/admin/',
+                'endpoints': {
+                    'auth': '/api/auth/',
+                    'districts': '/api/districts/',
+                    'locations_search': '/api/locations/search/',
+                    'donors': '/api/donors/',
+                    'blood_banks': '/api/blood-banks/',
+                    'requests': '/api/requests/',
+                    'communications': '/api/communications/',
+                    'notifications': '/api/notifications/',
+                },
+            },
+            status=status.HTTP_200_OK if db_connected else status.HTTP_503_SERVICE_UNAVAILABLE,
+        )
 
 
 class KarnatakaDistrictListView(APIView):

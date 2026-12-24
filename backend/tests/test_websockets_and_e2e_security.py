@@ -1,6 +1,9 @@
 from datetime import timedelta
+import os
+from unittest.mock import patch
 from asgiref.sync import async_to_sync
 from channels.testing import WebsocketCommunicator
+from django.core.management import CommandError, call_command
 from django.urls import reverse
 from django.utils import timezone
 from rest_framework import status
@@ -180,3 +183,21 @@ class WebSocketSecurityAndIntegrationTests(APITransactionTestCase):
         actions = [entry['action'] for entry in inv_list.data['audit_history']]
         self.assertIn('INVENTORY_BATCH_ADDED', actions)
         self.assertIn('INVENTORY_BATCH_UPDATED', actions)
+
+    def test_health_endpoint_and_demo_seed_requires_env_password(self):
+        health = self.client.get(reverse('api-health'))
+        self.assertEqual(health.status_code, status.HTTP_200_OK)
+        self.assertEqual(health.data['status'], 'ok')
+        self.assertTrue(health.data['database_connected'])
+
+        with patch.dict(os.environ, {'LIFELINK_DEMO_PASSWORD': ''}):
+            with self.assertRaises(CommandError):
+                call_command('seed_demo_data')
+
+        with patch.dict(os.environ, {'LIFELINK_DEMO_PASSWORD': 'TestDemo#EnvOnly2026!'}):
+            call_command('seed_demo_data')
+
+        self.assertTrue(User.objects.filter(email='demo.donor@lifelink-demo.example').exists())
+        self.assertTrue(User.objects.filter(email='demo.requester@lifelink-demo.example').exists())
+        self.assertTrue(User.objects.filter(email='demo.bloodbank@lifelink-demo.example').exists())
+        self.assertFalse(User.objects.filter(email='demo.admin@lifelink-demo.example').exists())

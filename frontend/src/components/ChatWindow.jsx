@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, CheckCheck, Flag, Send, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import api, { extractApiError } from '../services/api';
+import { buildWebSocketUrl } from '../services/ws';
 import ErrorMessage from './ErrorMessage';
 import LoadingSpinner from './LoadingSpinner';
 
@@ -36,8 +37,7 @@ export default function ChatWindow({ conversation, onBack, onMessageSent, onRepo
     fetchMessages(false);
 
     const token = localStorage.getItem('lifelink_access_token');
-    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-    const wsUrl = `${protocol}//${window.location.host}/ws/chat/${convId}/?token=${encodeURIComponent(token || '')}`;
+    const wsUrl = buildWebSocketUrl(`/ws/chat/${convId}/?token=${encodeURIComponent(token || '')}`);
     let socket;
     try {
       socket = new WebSocket(wsUrl);

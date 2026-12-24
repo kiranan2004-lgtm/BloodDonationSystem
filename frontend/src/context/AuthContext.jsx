@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import api from '../services/api';
+import { buildWebSocketUrl } from '../services/ws';
 
 const AuthContext = createContext(null);
 
@@ -112,8 +113,7 @@ export function AuthProvider({ children }) {
     const token = localStorage.getItem('lifelink_access_token');
     if (!token) return;
 
-    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-    const wsUrl = `${protocol}//${window.location.host}/ws/notifications/?token=${encodeURIComponent(token)}`;
+    const wsUrl = buildWebSocketUrl(`/ws/notifications/?token=${encodeURIComponent(token)}`);
     let socket;
     try {
       socket = new WebSocket(wsUrl);

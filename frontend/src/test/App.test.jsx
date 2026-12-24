@@ -3,6 +3,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from '../App';
 import api from '../services/api';
+import { buildWebSocketUrl } from '../services/ws';
 
 vi.mock('../services/api', async (importOriginal) => {
   const actual = await importOriginal();
@@ -642,5 +643,18 @@ describe('LifeLink Full-Stack Frontend Suite', () => {
     await user.selectOptions(screen.getByLabelText('Karnataka District'), 'Mysuru');
     await user.selectOptions(screen.getByLabelText('Distance Radius'), '5');
     expect(await screen.findByText(/No matching donors found nearby\. Would you like to expand your search radius\?/i)).toBeInTheDocument();
+  });
+
+  it('displays portfolio demonstration notice and builds cross-origin WebSocket URL cleanly', async () => {
+    window.history.pushState({}, '', '/login');
+    render(<App />);
+
+    expect(
+      (await screen.findAllByText(/LifeLink is a portfolio demonstration\. Sample records are for testing only\./i)).length
+    ).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText(/demo\.donor@lifelink-demo\.example/i)).toBeInTheDocument();
+
+    const localUrl = buildWebSocketUrl('/ws/notifications/?token=abc');
+    expect(localUrl).toMatch(/^wss?:\/\/.*\/ws\/notifications\/\?token=abc$/);
   });
 });

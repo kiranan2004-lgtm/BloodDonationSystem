@@ -5,6 +5,11 @@ export default function Footer() {
   return (
     <footer className="bg-slate-900 text-slate-300 border-t border-slate-800 mt-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="rounded-xl border border-amber-800/60 bg-amber-950/40 p-3.5 mb-4 text-xs sm:text-sm text-amber-100 leading-relaxed">
+          <strong>Portfolio Demo Notice:</strong> LifeLink is a portfolio demonstration. Sample records are for
+          testing only. This platform is not an emergency medical service.
+        </div>
+
         <div className="rounded-xl border border-red-900/60 bg-red-950/50 p-4 mb-8 flex items-start gap-3">
           <ShieldAlert className="h-5 w-5 text-red-400 shrink-0 mt-0.5" aria-hidden="true" />
           <p className="text-xs sm:text-sm text-red-100 leading-relaxed">

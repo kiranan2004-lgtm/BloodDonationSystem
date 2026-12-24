@@ -2,7 +2,18 @@
 
 LifeLink 2.0 is a full-stack healthcare coordination platform operating exclusively across all **31 districts of Karnataka, India**, connecting voluntary blood donors, patients/families in need, verified blood banks, and platform administrators (with 5-language support: English, Hindi, Kannada, Tamil, and Telugu).
 
-> **Critical Medical Safety Notice:** LifeLink is a voluntary donor and blood-bank coordination platform and is **not** an emergency medical service. Location proximity and blood-group filtering are preliminary discovery aids only and do not establish transfusion compatibility or donor medical eligibility. All donor screening, cross-matching, inventory release, and blood transfusions must be performed by qualified healthcare professionals at licensed blood banks.
+> **Portfolio Demonstration Notice:** LifeLink is a portfolio demonstration. Sample records are for testing only. This platform is not an emergency medical service.
+>
+> **Critical Medical Safety Notice:** Location proximity and blood-group filtering are preliminary discovery aids only and do not establish transfusion compatibility or donor medical eligibility. All donor screening, cross-matching, inventory release, and blood transfusions must be performed by qualified healthcare professionals at licensed blood banks.
+
+---
+
+## Live Demo (Free Cloud Deployment: Vercel + Render + Neon)
+
+- **Public Frontend (Vercel):** *(Pending live deploy — add your `https://<app>.vercel.app` URL after Step 3 in [DEPLOYMENT.md](DEPLOYMENT.md))*
+- **Public Backend API (Render):** *(Pending live deploy — `https://<service>.onrender.com/api/`)*
+- **Backend Health Check (Render):** *(Pending live deploy — `https://<service>.onrender.com/api/health/`)*
+- **Deployment Guide:** See [DEPLOYMENT.md](DEPLOYMENT.md) for step-by-step free-tier setup (Neon PostgreSQL + Render Python Web Service + Vercel Vite SPA).
 
 ---
 

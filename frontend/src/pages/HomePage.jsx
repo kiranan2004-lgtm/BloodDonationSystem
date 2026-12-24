@@ -95,6 +95,10 @@ export default function HomePage() {
             <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
               {t('heroSubtitle')}
             </p>
+            <p className="mt-4 inline-flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2 text-xs font-medium text-amber-900">
+              LifeLink is a portfolio demonstration. Sample records are for testing only. This platform is not an
+              emergency medical service.
+            </p>
             <div className="mt-8 flex flex-wrap gap-3.5">
               <Link
                 to="/donors"

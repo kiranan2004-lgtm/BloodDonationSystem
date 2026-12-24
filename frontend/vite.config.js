@@ -8,7 +8,9 @@ const wsTarget = backendTarget.replace(/^http/, 'ws');
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
+    host: 'localhost',
     port: 5173,
+    strictPort: true,
     proxy: {
       '/api': {
         target: backendTarget,

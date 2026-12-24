@@ -153,6 +153,26 @@ export default function LoginPage() {
             Create an account
           </Link>
         </p>
+
+        <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs text-slate-700 space-y-2">
+          <p className="font-bold text-slate-900">Recruiter Demo Accounts (Testing Only)</p>
+          <p className="text-slate-600">
+            Use the demo password shared with your recruiter evaluation link, or{' '}
+            <Link to="/register" className="font-semibold text-red-600 hover:underline">
+              register a new account
+            </Link>{' '}
+            in seconds:
+          </p>
+          <ul className="space-y-1 font-mono text-[11px] text-slate-700">
+            <li>Donor: demo.donor@lifelink-demo.example</li>
+            <li>Requester: demo.requester@lifelink-demo.example</li>
+            <li>Blood Bank: demo.bloodbank@lifelink-demo.example</li>
+          </ul>
+          <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">
+            LifeLink is a portfolio demonstration. Sample records are for testing only. This platform is not an
+            emergency medical service.
+          </p>
+        </div>
       </div>
     </div>
   );
